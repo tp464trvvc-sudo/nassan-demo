@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nassan Yapı - Dış Cephe & Isı Yalıtım | Denizli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --lacivert: #0B1E3D;
+            --turuncu: #FF6B35;
+            --beyaz: #FFFFFF;
+            --gri: #F8F9FA;
+            --metin: #343A40;
+            --golge: 0 10px 30px rgba(0,0,0,0.08);
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: var(--metin); background: var(--beyaz); line-height: 1.7; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+        
+        .anim-fade-up { animation: fadeInUp 0.8s ease forwards; }
+        .anim-scale { animation: scaleIn 0.6s ease forwards; }
+        .anim-left { animation: slideInLeft 0.8s ease forwards; }
+        .anim-delay-1 { animation-delay: 0.2s; opacity: 0; }
+        .anim-delay-2 { animation-delay: 0.4s; opacity: 0; }
+        .anim-delay-3 { animation-delay: 0.6s; opacity: 0; }
+
+        /* Navbar */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 30px; background: rgba(11,30,61,0.97); backdrop-filter: blur(10px);
+            position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid var(--turuncu);
+        }
+        .logo { display: flex; align-items: center; gap: 12px; color: var(--beyaz); text-decoration: none; }
+        .logo-img { width: 50px; height: 50px; border-radius: 12px; object-fit: contain; background: var(--beyaz); padding: 4px; }
+        .logo-text h2 { font-size: 20px; letter-spacing: -1px; line-height: 1.2; }
+        .logo-text span { font-size: 9px; opacity: 0.8; display: block; }
+        .nav-cta { background: var(--turuncu); padding: 10px 20px; border-radius: 30px; color: var(--beyaz); font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: 0.3s; font-size: 0.95rem; }
+        .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,107,53,0.4); }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #0B1E3D 0%, #1A3A5C 100%);
+            color: var(--beyaz); padding: 60px 20px 80px; text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+        .hero-badge { background: rgba(255,107,53,0.2); border: 1px solid var(--turuncu); display: inline-block; padding: 8px 20px; border-radius: 30px; margin-bottom: 20px; font-size: 0.95rem; }
+        .hero-badge i { color: var(--turuncu); margin-right: 6px; }
+        .hero h1 { font-size: 3.5rem; font-weight: 900; line-height: 1.2; margin: 20px 0; }
+        .hero h1 span { color: var(--turuncu); border-bottom: 4px solid var(--turuncu); }
+        .hero-stats { display: flex; justify-content: center; gap: 50px; margin-top: 40px; flex-wrap: wrap; }
+        .hero-stats strong { font-size: 2rem; color: var(--turuncu); display: block; }
+        .hero-stats span { font-size: 0.9rem; opacity: 0.85; }
+
+        /* Kampanya Bar */
+        .kampanya-bar {
+            background: linear-gradient(to right, #FF6B35, #FF8C42);
+            color: var(--beyaz); text-align: center; padding: 15px;
+            font-weight: 700; font-size: 1.05rem; letter-spacing: 0.5px;
+        }
+        .kampanya-bar i { margin: 0 8px; }
+
+        /* Slider */
+        .slider-bolum { max-width: 1200px; margin: 70px auto 30px; padding: 0 20px; }
+        .slider-baslik { text-align: center; font-size: 2rem; font-weight: 900; color: var(--lacivert); margin-bottom: 30px; }
+        .slider-baslik i { color: var(--turuncu); margin-right: 10px; }
+        .slider-container {
+            position: relative; overflow: hidden; border-radius: var(--radius);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15); border: 3px solid var(--lacivert);
+        }
+        .slider-wrapper { display: flex; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .slider-slide { min-width: 100%; position: relative; }
+        .slider-slide img { width: 100%; height: 450px; object-fit: cover; display: block; }
+        .slider-slide .slide-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(11,30,61,0.85));
+            color: var(--beyaz); padding: 30px; font-weight: 700; font-size: 1.15rem;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .slider-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(11,30,61,0.7); color: var(--beyaz); border: none;
+            width: 50px; height: 50px; border-radius: 50%; cursor: pointer;
+            font-size: 20px; transition: 0.3s; z-index: 5;
+        }
+        .slider-btn:hover { background: var(--turuncu); }
+        .slider-btn.prev { left: 15px; }
+        .slider-btn.next { right: 15px; }
+        .slider-dots { text-align: center; margin-top: 15px; }
+        .slider-dots .dot {
+            display: inline-block; width: 12px; height: 12px; margin: 0 6px;
+            background: #ccc; border-radius: 50%; cursor: pointer; transition: 0.3s;
+        }
+        .slider-dots .dot.aktif { background: var(--turuncu); width: 30px; border-radius: 10px; }
+
+        /* Çözüm Ortakları */
+        .cozum-ortaklari {
+            max-width: 1000px; margin: 50px auto; padding: 40px 20px;
+            text-align: center; border-top: 1px solid #eee; border-bottom: 1px solid #eee;
+        }
+        .cozum-ortaklari h4 { color: #888; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 30px; }
+        .cozum-grid { display: flex; justify-content: center; align-items: center; gap: 40px; flex-wrap: wrap; }
+        .cozum-grid img { height: 55px; object-fit: contain; opacity: 0.7; transition: 0.3s; filter: grayscale(100%); }
+        .cozum-grid img:hover { opacity: 1; filter: grayscale(0%); }
+
+        /* Hesap Makinesi */
+        .hesap-bolumu { background: var(--gri); padding: 60px 20px; }
+        .hesap-kart {
+            max-width: 600px; margin: 0 auto; background: var(--beyaz);
+            border-radius: var(--radius); padding: 40px; box-shadow: var(--golge); text-align: center;
+        }
+        .hesap-kart h3 { color: var(--lacivert); font-size: 1.5rem; margin-bottom: 10px; }
+        .hesap-kart h3 i { color: var(--turuncu); margin-right: 8px; }
+        .form-grup { margin-bottom: 20px; text-align: left; }
+        .form-grup label { display: block; font-weight: 700; margin-bottom: 5px; color: var(--lacivert); font-size: 0.9rem; }
+        .form-grup input, .form-grup select {
+            width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem; font-family: inherit;
+        }
+        .form-grup input:focus, .form-grup select:focus { outline: none; border-color: var(--turuncu); }
+        .btn-hesapla {
+            width: 100%; padding: 14px; background: var(--turuncu); color: var(--beyaz);
+            border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: 0.3s;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-hesapla:hover { background: #e55a2b; transform: translateY(-2px); }
+        .sonuc-kutu {
+            display: none; margin-top: 20px; padding: 25px;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-radius: 15px;
+            animation: scaleIn 0.4s ease;
+        }
+        .sonuc-kutu.aktif { display: block; }
+        .sonuc-tutar { font-size: 2.8rem; font-weight: 900; color: #2e7d32; }
+        .sonuc-aciklama { color: #555; margin-top: 5px; font-size: 0.95rem; }
+        .sonuc-cta { margin-top: 15px; font-weight: 700; color: var(--turuncu); display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+        /* Taahhütname */
+        .taahhut-bolumu { max-width: 1000px; margin: 70px auto; padding: 0 20px; }
+        .taahhut-bolumu h2 { text-align: center; font-size: 2rem; font-weight: 900; color: var(--lacivert); margin-bottom: 40px; }
+        .taahhut-bolumu h2 i { color: var(--turuncu); margin-right: 10px; }
+        .taahhut-liste { list-style: none; }
+        .taahhut-liste li {
+            padding: 18px 20px; margin-bottom: 12px; background: var(--beyaz);
+            border-left: 5px solid var(--turuncu); border-radius: 0 var(--radius) var(--radius) 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04); display: flex; gap: 15px; align-items: flex-start;
+        }
+        .taahhut-liste li i { color: var(--turuncu); font-size: 1.2rem; margin-top: 2px; min-width: 22px; }
+        .taahhut-liste li span { font-size: 0.95rem; }
+
+        /* Adımlar */
+        .adimlar {
+            max-width: 1000px; margin: 50px auto; padding: 0 20px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px;
+        }
+        .adim { text-align: center; padding: 25px; }
+        .adim-sayi { background: var(--lacivert); color: var(--turuncu); width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; margin: 0 auto 15px; border: 3px solid var(--turuncu); }
+        .adim h4 { color: var(--lacivert); margin-bottom: 8px; }
+
+        /* Taksit */
+        .taksit-bolum { max-width: 700px; margin: 50px auto; padding: 0 20px; text-align: center; }
+        .taksit-bolum h3 { font-size: 1.5rem; color: var(--lacivert); margin-bottom: 25px; }
+        .taksit-bolum h3 i { color: var(--turuncu); margin-right: 8px; }
+        .taksit-kartlari { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .taksit-kart {
+            background: var(--beyaz); border: 2px solid #e0e0e0; border-radius: var(--radius);
+            padding: 25px 30px; text-align: center; min-width: 140px; transition: 0.3s;
+        }
+        .taksit-kart:hover { border-color: var(--turuncu); box-shadow: var(--golge); }
+        .taksit-kart .ay { font-size: 0.9rem; color: #888; text-transform: uppercase; letter-spacing: 2px; }
+        .taksit-kart .vade { font-size: 1.8rem; font-weight: 900; color: var(--lacivert); }
+        .taksit-kart .farksiz { font-size: 0.85rem; color: #2e7d32; font-weight: 600; margin-top: 5px; }
+
+        /* CTA */
+        .cta-son { background: var(--lacivert); color: var(--beyaz); text-align: center; padding: 80px 20px; clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%); }
+        .cta-son h2 { font-size: 2.5rem; margin-bottom: 15px; }
+        .btn-buyuk { background: var(--turuncu); color: var(--beyaz); padding: 18px 40px; border-radius: 40px; font-size: 1.2rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; transition: 0.3s; }
+        .btn-buyuk:hover { transform: scale(1.05); box-shadow: 0 15px 30px rgba(255,107,53,0.5); }
+        footer { background: #050D1A; color: #aaa; text-align: center; padding: 30px; font-size: 0.9rem; line-height: 1.8; }
+        .adres-cubugu { background: #f0f4f8; text-align: center; padding: 20px; font-size: 0.95rem; color: var(--lacivert); font-weight: 600; }
+        .adres-cubugu i { color: var(--turuncu); margin-right: 6px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .navbar { padding: 10px 15px; flex-wrap: wrap; gap: 10px; }
+            .slider-slide img { height: 280px; }
+            .cta-son h2 { font-size: 1.8rem; }
+            .taksit-kartlari { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <img src="logo.jpg" alt="Nassan Yapı Logo" class="logo-img" onerror="this.style.display='none'">
+            <div class="logo-text"><h2>NASSAN YAPI</h2><span>Dış Cephe & Isı Yalıtım Sistemleri</span></div>
+        </a>
+        <a href="tel:+905321234567" class="nav-cta"><i class="fas fa-phone-alt"></i> 0532 123 45 67</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge anim-scale">
+            <i class="fas fa-map-marker-alt"></i> İncilipınar Mah. 1203 Sk. No:23/C Pamukkale / Denizli
+        </div>
+        <h1 class="anim-fade-up">Cepheniz Emanet,<br><span>İşimiz Taahhüt!</span></h1>
+        <p class="anim-fade-up anim-delay-1" style="font-size:1.2rem; opacity:0.9;">20 Yıllık Tecrübe · Noter Taahhütnamesi · Ücretsiz Keşif</p>
+        <div class="hero-stats anim-fade-up anim-delay-2">
+            <div><strong>20+</strong><span>Yıl Tecrübe</span></div>
+            <div><strong>500+</strong><span>Tamamlanan Proje</span></div>
+            <div><strong>10</strong><span>Yıl Garanti</span></div>
+        </div>
+    </section>
+
+    <!-- KAMPANYA BAR -->
+    <div class="kampanya-bar">
+        <i class="fas fa-tag"></i> KIŞA ÖZEL KAMPANYA &nbsp;|&nbsp; <i class="fas fa-credit-card"></i> Vade Farksız Taksit Seçenekleri &nbsp;|&nbsp; İş Tesliminde Ödeme Başlar!
+    </div>
+
+    <!-- PROJE SLIDER -->
+    <div class="slider-bolum">
+        <h2 class="slider-baslik anim-fade-up"><i class="fas fa-camera"></i>Tamamlanan Projelerimiz</h2>
+        <div class="slider-container anim-scale">
+            <div class="slider-wrapper" id="sliderWrapper">
+                <div class="slider-slide">
+                    <img src="https://picsum.photos/id/164/1200/450" alt="Mantolama Projesi 1">
+                    <div class="slide-overlay"><i class="fas fa-check-circle"></i> Pamukkale Üniversitesi Lojmanları - 2024</div>
+                </div>
+                <div class="slider-slide">
+                    <img src="https://picsum.photos/id/180/1200/450" alt="Mantolama Projesi 2">
+                    <div class="slide-overlay"><i class="fas fa-check-circle"></i> İncilipınar Toplu Konut Projesi - 2023</div>
+                </div>
+                <div class="slider-slide">
+                    <img src="https://picsum.photos/id/209/1200/450" alt="Mantolama Projesi 3">
+                    <div class="slide-overlay"><i class="fas fa-check-circle"></i> Merkezefendi Villa Sitesi - 2023</div>
+                </div>
+                <div class="slider-slide">
+                    <img src="https://picsum.photos/id/233/1200/450" alt="Mantolama Projesi 4">
+                    <div class="slide-overlay"><i class="fas fa-check-circle"></i> Karşıyaka Apartmanı - 2022</div>
+                </div>
+            </div>
+            <button class="slider-btn prev" onclick="slideDegistir(-1)">&#10094;</button>
+            <button class="slider-btn next" onclick="slideDegistir(1)">&#10095;</button>
+        </div>
+        <div class="slider-dots" id="sliderDots"></div>
+    </div>
+
+    <!-- ÇÖZÜM ORTAKLARI -->
+    <div class="cozum-ortaklari anim-fade-up">
+        <h4><i class="fas fa-handshake"></i> Çözüm Ortağı Markalarımız</h4>
+        <div class="cozum-grid">
+            <img src="filliboya-logo.jpg" alt="Filli Boya" onerror="this.src='https://via.placeholder.com/120x55/ffffff/333?text=Filli+Boya'">
+            <img src="polisan-logo.jpg" alt="Polisan" onerror="this.src='https://via.placeholder.com/120x55/ffffff/333?text=Polisan'">
+            <img src="fawori-logo.jpg" alt="Fawori" onerror="this.src='https://via.placeholder.com/120x55/ffffff/333?text=Fawori'">
+            <img src="marshall-logo.jpg" alt="Marshall Boya" onerror="this.src='https://via.placeholder.com/120x55/ffffff/333?text=Marshall'">
+        </div>
+    </div>
+
+    <!-- HESAP MAKİNESİ -->
+    <div class="hesap-bolumu">
+        <div class="hesap-kart anim-scale">
+            <h3><i class="fas fa-calculator"></i> Yıllık Tasarrufunuzu Hesaplayın</h3>
+            <p style="color:#666; margin-bottom:20px;">Mantolama ile yakıt giderinizde ne kadar azalma olabileceğini görün.</p>
+            <div class="form-grup">
+                <label>Eviniz Kaç m²?</label>
+                <input type="number" id="metrekare" placeholder="Örn: 120" min="30" max="500">
+            </div>
+            <div class="form-grup">
+                <label>Dış Cephe Alanı (Yaklaşık m²)</label>
+                <input type="number" id="cepheAlani" placeholder="Örn: 150" min="20" max="600">
+            </div>
+            <div class="form-grup">
+                <label>Aylık Ortalama Yakıt Gideriniz (₺)</label>
+                <input type="number" id="yakitGideri" placeholder="Örn: 2500" min="500" max="10000">
+            </div>
+            <div class="form-grup">
+                <label>Mevcut Yalıtım Durumu</label>
+                <select id="mevcutYalitim">
+                    <option value="0">Hiç yok</option>
+                    <option value="15">Kısmen var (eski)</option>
+                    <option value="30">Var ama yetersiz</option>
+                </select>
+            </div>
+            <button class="btn-hesapla" onclick="hesaplaTasarruf()">
+                <i class="fas fa-chart-line"></i> Tasarrufumu Hesapla
+            </button>
+            <div class="sonuc-kutu" id="sonucKutu">
+                <div class="sonuc-tutar" id="sonucTutar">0 ₺</div>
+                <div class="sonuc-aciklama"><strong>kadar</strong> yıllık yakıt tasarrufu sağlayabilirsiniz!</div>
+                <div class="sonuc-cta"><i class="fas fa-phone-alt"></i> Ücretsiz keşif için hemen arayın!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAAHHÜTNAME -->
+    <div class="taahhut-bolumu anim-fade-up">
+        <h2><i class="fas fa-clipboard-list"></i> Taahhüt Ettiğimiz İşler</h2>
+        <ul class="taahhut-liste">
+            <li><i class="fas fa-check-circle"></i> <span>Cepheye portatif veya asma iskele kurulur, gerekli tüm güvenlik önlemleri alınır.</span></li>
+            <li><i class="fas fa-check-circle"></i> <span>Çalışma sırasında denizlik, cam ve kirlenmeye müsait tüm yüzeyler koruyucu örtü ile kapatılır.</span></li>
+            <li><i class="fas fa-check-circle"></i> <span>Cephedeki kabarmış sıva ve boyalar kazınır. Kolon ve kiriş bölgelerinde korozyona uğramış demirler tespit edilir, temizlenir, antipas uygulanır ve sıva onarımları tamamlanır.</span></li>
+            <li><i class="fas fa-check-circle"></i> <span>Cephedeki kılcal çatlaklar 3-5 cm genişliğinde V şeklinde açılır, elyaflı dış cephe onarım harcı ile doldurularak onarılır.</span></li>
+            <li><i class="fas fa-check-circle"></i> <span>Zemin boyaya hazır hale getirildikten sonra, yönetimin tercih ettiği ürün, kalite ve renkler uygulanır.</span></li>
+            <li><i class="fas fa-check-circle"></i> <span>İş teslimi sonrası iskele sökülür, tüm inşaat atıkları toplanır ve çevre temizliği ekibimiz tarafından yapılır.</span></li>
+        </ul>
+    </div>
+
+    <!-- ADIMLAR -->
+    <div style="background:var(--gri); padding:60px 20px;">
+        <h2 style="text-align:center; font-size:2rem; font-weight:900; color:var(--lacivert); margin-bottom:40px;" class="anim-fade-up">
+            <i class="fas fa-sync-alt" style="color:var(--turuncu); margin-right:10px;"></i>Nasıl Çalışırız?
+        </h2>
+        <div class="adimlar">
+            <div class="adim anim-left anim-delay-1"><div class="adim-sayi">1</div><h4>Ücretsiz Keşif</h4><p>Adresinize gelir, cephenizi inceler, ihtiyacı belirleriz.</p></div>
+            <div class="adim anim-left anim-delay-2"><div class="adim-sayi">2</div><h4>Yazılı Taahhüt</h4><p>Malzeme + işçilik dahil, noter taahhütnamesi sunarız.</p></div>
+            <div class="adim anim-left anim-delay-3"><div class="adim-sayi">3</div><h4>Uzman Uygulama</h4><p>Garantili malzeme ile ekibimiz işi zamanında teslim eder.</p></div>
+        </div>
+    </div>
+
+    <!-- TAKSİT SEÇENEKLERİ -->
+    <div class="taksit-bolum anim-scale">
+        <h3><i class="fas fa-credit-card"></i> Vade Farksız Taksit Seçenekleri</h3>
+        <div class="taksit-kartlari">
+            <div class="taksit-kart">
+                <div class="ay">Taksit</div>
+                <div class="vade">3 Ay</div>
+                <div class="farksiz"><i class="fas fa-check"></i> Vade Farksız</div>
+            </div>
+            <div class="taksit-kart">
+                <div class="ay">Taksit</div>
+                <div class="vade">5 Ay</div>
+                <div class="farksiz"><i class="fas fa-check"></i> Vade Farksız</div>
+            </div>
+            <div class="taksit-kart">
+                <div class="ay">Taksit</div>
+                <div class="vade">8 Ay</div>
+                <div class="farksiz"><i class="fas fa-check"></i> Vade Farksız</div>
+            </div>
+        </div>
+        <p style="margin-top:20px; color:#666;">
+            <i class="fas fa-lock" style="color:var(--turuncu); margin-right:5px;"></i> Ödemeler iş tesliminde başlar, hiçbir vade farkı yansıtılmaz.
+        </p>
+    </div>
+
+    <!-- ADRES ÇUBUĞU -->
+    <div class="adres-cubugu anim-fade-up">
+        <i class="fas fa-map-marker-alt"></i> İncilipınar Mah. 1203 Sk. No:23/C Pamukkale / Denizli
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <i class="fas fa-phone-alt"></i> 0532 123 45 67
+    </div>
+
+    <!-- CTA -->
+    <section class="cta-son">
+        <h2 class="anim-fade-up">Kombiyi Kısmaya Hazır mısınız?</h2>
+        <p class="anim-fade-up anim-delay-1" style="font-size:1.2rem; margin-bottom:30px;">Denizli'de ücretsiz keşif için hemen arayın.</p>
+        <a href="https://wa.me/905321234567" class="btn-buyuk anim-scale anim-delay-2">
+            <i class="fab fa-whatsapp"></i> WhatsApp'tan Keşif Talep Et
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <strong style="color:var(--beyaz); font-size:1.1rem;">Nassan Yapı Dış Cephe & Isı Yalıtım Sis. San. Tic. Şti.</strong><br>
+        <i class="fas fa-map-marker-alt" style="color:var(--turuncu);"></i> İncilipınar Mah. 1203 Sk. No:23/C Pamukkale / Denizli<br>
+        <i class="fas fa-building" style="color:var(--turuncu);"></i> Çözüm Ortakları: Filli Boya · Polisan · Fawori · Marshall Boya<br><br>
+        ©️ 2026 Tüm Hakları Saklıdır.
+    </footer>
+
+    <!-- WHATSAPP SABİT -->
+    <a href="https://wa.me/905321234567" style="position:fixed; bottom:25px; right:25px; z-index:999; background:#25d366; color:white; width:55px; height:55px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; text-decoration:none; box-shadow:0 8px 25px rgba(37,211,102,0.4); transition:0.3s;" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // -------- SLIDER --------
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slider-slide');
+        const totalSlides = slides.length;
+        const wrapper = document.getElementById('sliderWrapper');
+        const dotsContainer = document.getElementById('sliderDots');
+
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('span');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('aktif');
+            dot.addEventListener('click', () => slideGit(i));
+            dotsContainer.appendChild(dot);
+        }
+        const dots = document.querySelectorAll('.dot');
+
+        function slideGuncelle() {
+            wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((d, i) => d.classList.toggle('aktif', i === currentSlide));
+        }
+
+        function slideDegistir(yon) {
+            currentSlide = (currentSlide + yon + totalSlides) % totalSlides;
+            slideGuncelle();
+        }
+
+        function slideGit(index) {
+            currentSlide = index;
+            slideGuncelle();
+        }
+
+        setInterval(() => slideDegistir(1), 5000);
+
+        // -------- HESAP MAKİNESİ --------
+        function hesaplaTasarruf() {
+            const metrekare = parseFloat(document.getElementById('metrekare').value) || 0;
+            const cepheAlani = parseFloat(document.getElementById('cepheAlani').value) || 0;
+            const yakitGideri = parseFloat(document.getElementById('yakitGideri').value) || 0;
+            const mevcutYalitim = parseFloat(document.getElementById('mevcutYalitim').value);
+
+            if (metrekare < 30 || cepheAlani < 20 || yakitGideri < 500) {
+                alert('Lütfen tüm alanları gerçekçi değerlerle doldurunuz.');
+                return;
+            }
+
+            const tasarrufOrani = Math.max(20, 55 - mevcutYalitim) / 100;
+            const yillikYakit = yakitGideri * 12;
+            const yillikTasarruf = Math.round(yillikYakit * tasarrufOrani);
+
+            const sonucKutu = document.getElementById('sonucKutu');
+            const sonucTutar = document.getElementById('sonucTutar');
+            sonucTutar.textContent = yillikTasarruf.toLocaleString('tr-TR') + ' ₺';
+            sonucKutu.classList.add('aktif');
+            sonucKutu.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // -------- ANİMASYON OBSERVER --------
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.style.opacity = 1; });
+        }, { threshold: 0.2 });
+        document.querySelectorAll('.anim-fade-up, .anim-scale, .anim-left').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
